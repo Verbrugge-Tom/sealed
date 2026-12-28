@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>A light for Bart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Josefin+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f3ead2;--gold:#f0c863}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-width:none}html,body{height:100%}
+body{margin:0;background:#07110f;color:var(--ink);font:19px/1.5 "EB Garamond",Georgia,serif;overflow:hidden}
+body.done{overflow:auto}
+#world,#world svg,#c,#flash{position:fixed;inset:0;width:100%;height:100%}
+#world{background:linear-gradient(#0a1a1a 0,#1d3a35 38%,#5d6a48 60%,#0b1512 78%);transition:filter 1.6s}
+.lit #world{filter:brightness(.38)}
+#c{pointer-events:none;transition:opacity 1.5s 1.4s}.lit #c{opacity:.3}
+#hall{position:fixed;inset:0;perspective:1300px;overflow:hidden;background:#12090a;transition:background 1.2s 1s,visibility 0s 3.2s}
+.leaf{--w:min(50vw,50svh);position:absolute;top:0;bottom:0;width:var(--w);background:#0e0c0c;transition:transform 2.3s 1s cubic-bezier(.6,0,.3,1),opacity .5s 2.7s}
+.leaf svg{width:100%;height:100%;display:block}
+.l{right:50%;transform-origin:0 50%;box-shadow:inset -2px 0 #000}.r{left:50%;transform-origin:100% 50%}.r svg{transform:scaleX(-1)}
+.open .l{transform:rotateY(-104deg);opacity:0}.open .r{transform:rotateY(104deg);opacity:0}
+.open #hall{background:#12090a00;visibility:hidden;pointer-events:none}
+#go{position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#go svg{position:absolute;left:50%;top:50%;width:min(56vw,38svh);transform:translate(-50%,-50%);transition:transform 1.1s cubic-bezier(.6,0,.4,1),opacity .4s .8s;filter:drop-shadow(0 8px 12px #000c)}
+.open #go svg{transform:translate(-50%,-50%) rotate(180deg) scale(1.12);opacity:0}
+#go b,#go span{font-family:"Josefin Sans",Futura,sans-serif;color:#fbeedb;position:absolute;left:50%;transform:translateX(-50%);width:min(76vw,400px);background:#0e0c0c;border:2px solid #d9b368;transition:opacity .4s;text-align:center}
+#go b{top:9.5%;font-weight:600;font-size:clamp(28px,7.6vw,40px);line-height:1.1;padding:20px 14px 14px}
+#go span{bottom:9.5%;width:auto;white-space:nowrap;background:#d9b368;color:#1a0d08;font-weight:600;font-size:20px;padding:17px 34px 12px}
+#go:focus-visible{outline:0}#go:focus-visible span{outline:3px solid #fff;outline-offset:3px}
+.open #go b,.open #go span{opacity:0}
+#flash{background:radial-gradient(circle at 50% 64%,#fffbe8,#f5cf6d 45%,#a86f1c);opacity:0;pointer-events:none}
+.lit.play #flash{animation:fl 2.8s ease-in-out}
+@keyframes fl{35%,48%{opacity:1}}
+main{position:relative;display:none;max-width:600px;margin:auto;padding:26px 24px 56px;text-align:center}
+.lit main{display:block}
+.play main{animation:up 1.9s 1.25s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+main img{display:block;width:min(100%,50svh);margin:0 auto 20px;filter:drop-shadow(0 0 34px #f0c86388) drop-shadow(0 22px 18px #000a)}
+h1{font:500 clamp(32px,8.8vw,48px)/1.08 Cinzel,serif;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 16px;text-wrap:pretty}
+h1:focus{outline:0}
+ul{list-style:none;margin:26px 0;padding:0;border-block:1px solid #f0c86366}
+li{padding:14px 0}li+li{border-top:1px solid #f0c86333}
+li strong{display:block;font:500 20px/1.3 Cinzel,serif;color:var(--gold)}
+.when em{display:block;font-size:21px}
+.by{margin-top:30px}.by strong{display:block;font:500 27px/1.3 Cinzel,serif;color:var(--gold)}
+.now *{transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="world" aria-hidden="true"><svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#35534a"/><stop offset="1" stop-color="#6b7450"/></linearGradient><linearGradient id="n" x2="0" y2="1"><stop stop-color="#1b302b"/><stop offset="1" stop-color="#33422f"/></linearGradient></defs>
+<path fill="url(#m)" d="M0 560C60 500 110 520 160 440C190 400 215 455 250 470C300 490 330 420 365 330L382 318L392 240L402 318L420 332C450 420 480 470 540 455C590 440 610 380 650 400C710 430 740 520 800 500V700H0Z"/>
+<path fill="url(#n)" d="M0 610C80 570 120 590 190 580V450Q190 372 243 350Q296 372 296 450V585L330 592V500L346 488V594C420 606 470 600 520 590V430L548 402L556 424L580 412V588C650 570 720 580 800 556V760H0Z"/>
+<path fill="#65704c" d="M212 583V456Q212 398 243 378Q274 398 274 456V586Z"/>
+<path fill="#0c1714" d="M0 700C140 650 260 668 400 672C560 676 680 640 800 676V1000H0Z"/>
+<path fill="#060d0b" d="M0 1000V300L40 280L62 300L58 420L86 446V720L130 760C240 800 300 850 400 856C520 850 600 800 676 764L706 716V372L738 340L800 352V1000Z"/>
+<path fill="none" stroke="#182a24" stroke-width="3" d="M62 470V700M36 330V690M732 400V700M764 380V690M86 520H0M706 560H800M86 620H0M706 650H800"/>
+<g stroke="#0a1411" stroke-width="3" fill="none"><path d="M180 800q-6-50-22-74M190 802q2-46 12-66M600 800q8-50 26-70M612 800q0-40-10-60M250 834q-4-34-16-50M548 836q6-36 18-52"/></g>
+</svg></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="flash"></div>
+<main id="gift">
+<img src="img/trio.webp" alt="Lore Bound in softcover, its black and gold sleeve, and the Deluxe Edition with a glowing tree on the cover">
+<h1 tabindex="-1">A great tome is promised to you</h1>
+<p>Three companions walked into the fog and claimed it in your name. It holds the whole tale: the shattered realm, the land of shadow and the night that never ends.</p>
+<ul><li><strong>Lore Bound: Elden Ring Explained</strong>Written by VaatiVidya</li>
+<li><strong>Deluxe Edition</strong>The hardcover, for the place of honour</li>
+<li><strong>Softcover with designer sleeve</strong>The travelling copy, for the road</li></ul>
+<p class="when"><em>The scribes have not yet laid down their quills.</em>Expected Q1 2027</p>
+<p class="by">Your Christmas present, from<strong>Wannes, Axel &amp; Tom</strong></p>
+</main>
+<div id="hall"><div class="leaf l"><svg viewBox="0 0 200 800" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="leaf r"><svg viewBox="0 0 200 800" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<button id="go"><b>Sealed until Bart comes</b><svg id="seal" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span>Break the seal</span></button></div>
+<script>{
+const c=document.getElementById('c'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,D,open=0,lvl=0;
+const S=[...Array(20)].map((_,i)=>({a:(i/19-.5)*2,l:.55+Math.random()*.5,p:Math.random()*6.3,w:.7+Math.random()*1.7}));
+const P=[...Array(70)].map(()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.06,s:.7+Math.random()*1.8,p:Math.random()*6.3}));
+const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;if(still)draw(900)};
+const glow=(X,Y,r,a)=>{const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(255,244,200,${a})`);g.addColorStop(.18,`rgba(246,205,105,${a*.55})`);g.addColorStop(1,'rgba(200,140,40,0)');x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)};
+function draw(t){
+ t/=1000;lvl+=(open-lvl)*.03;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+ const X=W/2,Y=H*.74,R=Math.min(W,H*.7)*.5,k=1-lvl*.6;
+ x.save();x.translate(X,Y);x.scale(1,.22);x.translate(-X,-Y);glow(X,Y,R*1.7,.75*k);x.restore();
+ glow(X,Y-R*.12,R*(1.05+.06*Math.sin(t*1.3)),.8*k);
+ for(const s of S){const h=R*1.25*s.l*(1-Math.abs(s.a)*.45),sw=Math.sin(t*.8+s.p)*R*.09,ex=X+s.a*R*.62+sw,ey=Y-h;
+  const g=x.createLinearGradient(X,Y,ex,ey);g.addColorStop(0,`rgba(255,240,185,${.95*k})`);g.addColorStop(1,'rgba(240,190,80,0)');
+  x.strokeStyle=g;x.lineWidth=s.w;x.beginPath();x.moveTo(X,Y);x.bezierCurveTo(X+s.a*R*.75,Y-h*.2,X+s.a*R*.05-sw,Y-h*.62,ex,ey);x.stroke()}
+ for(const p of P){const y=1-((p.y+t*p.v)%1),px=X+(p.x-.5)*W*(.35+.65*(lvl+.3))+Math.sin(t+p.p)*12;
+  x.fillStyle=`rgba(255,220,130,${.75*Math.sin(y*3.14)})`;x.beginPath();x.arc(px,y*H,p.s,0,7);x.fill()}
+}
+const loop=t=>{draw(t);requestAnimationFrame(loop)};
+size();addEventListener('resize',size);if(!still)requestAnimationFrame(loop);
+const $=i=>document.getElementById(i),B=document.body.classList;
+const step=o=>`M200 ${20+o}H${70+o}V${50+o}H${45+o}V${80+o}H${20+o}V${330-o*.4}H${8+o*.5}V${470+o*.4}H${20+o}V${720-o}H${45+o}V${750-o}H${70+o}V${780-o}H200`;
+let ray='';for(let i=1;i<24;i++){const a=Math.PI/2+i*Math.PI/24,q=[Math.cos(a),Math.sin(a)];const k=Math.min(148/Math.max(.001,-q[0]),318/Math.max(.001,Math.abs(q[1])));ray+=`M${200+q[0]*120} ${400+q[1]*120}L${200+q[0]*k} ${400+q[1]*k}`}
+const door=`<defs><linearGradient id="g" x2=".4" y2="1"><stop stop-color="#f2d798"/><stop offset=".45" stop-color="#b98d43"/><stop offset=".7" stop-color="#e6c67f"/><stop offset="1" stop-color="#8f6a2c"/></linearGradient></defs>
+<g fill="none" stroke="url(#g)" vector-effect="non-scaling-stroke"><path stroke-width="4" d="${step(0)}"/><path stroke-width="1.5" d="${step(9)}"/><path stroke-width="3" d="${step(17)}"/><path stroke-width="1" d="${ray}"/>
+<path stroke-width="2" d="M0 110L20 90M0 60L60 0M0 30L30 0M0 690L20 710M0 740L60 800M0 770L30 800M198 0V800M190 40V240M182 40V225M174 40V210M190 760V560M182 760V575M174 760V590"/>
+<path stroke-width="2" d="M60 400L90 340L120 400L90 460ZM70 400L90 360L110 400L90 440Z"/><circle cx="200" cy="400" r="118" stroke-width="3"/></g>`;
+document.querySelectorAll('.leaf svg').forEach(s=>s.innerHTML=door);
+let t='';for(let i=0;i<48;i++)t+=`<path d="M0-94V-86" transform="rotate(${i*7.5})"/>`;
+const half=`<path d="M0-8C-4-24-20-28-30-44M-12-25C-24-24-36-20-46-26M-20-32C-22-42-18-52-20-60M0-14C-2-34-8-44-6-62M0 34C-8 42-20 42-32 52M-2 38C-6 48-12 52-14 62"/>`;
+const lv=[[-30,-46],[-46,-27],[-20,-61],[-6,-64],[-38,-36],[-13,-50],[-52,-14],[-34,-14]].map(([a,b])=>`<path d="M${a} ${b}q-7-3-7-10q8 1 7 10z"/><path d="M${-a} ${b}q7-3 7-10q-8 1-7 10z"/>`).join('');
+$('seal').innerHTML=`<circle r="98" fill="#8e1a20"/><circle r="98" fill="none" stroke="#e6c67f" stroke-width="3"/><circle r="80" fill="#12090a" stroke="#e6c67f" stroke-width="2"/><g stroke="#e6c67f" stroke-width="2">${t}</g><g fill="none" stroke="#f0d08a" stroke-width="3.4" stroke-linecap="round"><path stroke-width="8" d="M0-10C5 8-5 18 0 38"/>${half}<g transform="scale(-1 1)">${half}</g></g><g fill="#f0d08a">${lv}</g><circle r="71" fill="none" stroke="#b98d43" stroke-width="1"/>`;
+const lit=()=>{open=1;B.add('lit','done');document.querySelector('h1').focus({preventScroll:true})};
+$('go').onclick=()=>{if(B.contains('open'))return;B.add('open');if(still)return lit();B.add('play');setTimeout(lit,3900)};
+if(location.hash==='#open'){lvl=1;B.add('now','open');lit()}
+}</script></body></html>
